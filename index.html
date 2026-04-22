@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Notificaciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="pantalla-login" class="pantalla activa">
+        <div class="card">
+            <h1>Notificaciones</h1>
+            <p class="subtitulo">Inicia sesión para continuar</p>
+            <div class="campo">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="tu@email.com">
+            </div>
+            <div class="campo">
+                <label>Contraseña</label>
+                <input type="password" id="login-password" placeholder="••••••••">
+            </div>
+            <button onclick="iniciarSesion()" class="btn-primary">Iniciar sesión</button>
+            <p class="link" onclick="mostrarPantalla('pantalla-registro')">No tienes cuenta? Regístrate</p>
+            <p id="login-error" class="error"></p>
+        </div>
+    </div>
+
+    <div id="pantalla-registro" class="pantalla">
+        <div class="card">
+            <h1>Crear cuenta</h1>
+            <p class="subtitulo">Regístrate para recibir notificaciones</p>
+            <div class="campo">
+                <label>Email</label>
+                <input type="email" id="registro-email" placeholder="tu@email.com">
+            </div>
+            <div class="campo">
+                <label>Contraseña</label>
+                <input type="password" id="registro-password" placeholder="••••••••">
+            </div>
+            <button onclick="registrarse()" class="btn-primary">Crear cuenta</button>
+            <p class="link" onclick="mostrarPantalla('pantalla-login')">Ya tienes cuenta? Inicia sesión</p>
+            <p id="registro-error" class="error"></p>
+            <p id="registro-exito" class="exito"></p>
+        </div>
+    </div>
+
+    <div id="pantalla-principal" class="pantalla">
+        <nav>
+            <h2>Notificaciones</h2>
+            <div class="nav-right">
+                <div id="ws-status" class="ws-status desconectado">Desconectado</div>
+                <span id="nav-email"></span>
+                <button onclick="cerrarSesion()" class="btn-secondary">Salir</button>
+            </div>
+        </nav>
+        <div class="contenido">
+
+            <div class="seccion">
+                <h3>Enviar notificación</h3>
+                <div class="campo">
+                    <label>ID del usuario destino</label>
+                    <input type="number" id="notif-usuario" placeholder="Ej: 1" min="1">
+                </div>
+                <div class="campo">
+                    <label>Título</label>
+                    <input type="text" id="notif-titulo" placeholder="Título de la notificación">
+                </div>
+                <div class="campo">
+                    <label>Mensaje</label>
+                    <textarea id="notif-mensaje" placeholder="Escribe el mensaje..."></textarea>
+                </div>
+                <button onclick="enviarNotificacion()" class="btn-primary">Enviar</button>
+                <p id="notif-resultado" class="mensaje"></p>
+            </div>
+
+            <div class="seccion">
+                <h3>Mis notificaciones <span id="badge" class="badge" style="display:none">0</span></h3>
+                <button onclick="cargarNotificaciones()" class="btn-secondary"
+                    style="margin-bottom:16px">Actualizar</button>
+                <div id="lista-notificaciones" class="lista"></div>
+            </div>
+
+            <div class="seccion seccion-ancha">
+                <h3>En tiempo real <span class="tag-live">EN VIVO</span></h3>
+                <p class="subtitulo-seccion">Las notificaciones aparecen aquí instantáneamente via WebSocket</p>
+                <div id="feed-live" class="feed-live">
+                    <p class="feed-empty">Esperando notificaciones...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
